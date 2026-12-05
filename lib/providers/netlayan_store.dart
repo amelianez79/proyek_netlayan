@@ -7,6 +7,10 @@ class NetlayanStore extends ChangeNotifier {
   final List<CartItem> _cart = [];
   final List<OrderModel> _orders = [];
   final List<RecipeModel> _recipes = [];
+  final List<TradePriceRegulation> _tradeRegulations = [];
+  final List<FinancialRecord> _financialRecords = [];
+  final List<ReviewModel> _reviews = [];
+  final List<ComplaintModel> _complaints = [];
 
   NetlayanStore() {
     _initDefaultData();
@@ -17,6 +21,132 @@ class NetlayanStore extends ChangeNotifier {
   List<CartItem> get cart => List.unmodifiable(_cart);
   List<OrderModel> get orders => List.unmodifiable(_orders);
   List<RecipeModel> get recipes => List.unmodifiable(_recipes);
+  List<TradePriceRegulation> get tradeRegulations => List.unmodifiable(_tradeRegulations);
+  List<FinancialRecord> get financialRecords => List.unmodifiable(_financialRecords);
+  List<ReviewModel> get reviews => List.unmodifiable(_reviews);
+  List<ComplaintModel> get complaints => List.unmodifiable(_complaints);
+  List<ExportReportModel> get exportReports => List.unmodifiable(_exportReports);
+
+  final List<ExportReportModel> _exportReports = [];
+
+  void addExportReport(ExportReportModel report) {
+    _exportReports.insert(0, report);
+    notifyListeners();
+  }
+
+  Map<String, double> get portStockSummary {
+    Map<String, double> summary = {};
+    for (var f in _fishList) {
+      summary[f.portLocation] = (summary[f.portLocation] ?? 0) + f.stockKg;
+    }
+    return summary;
+  }
+
+  void addFinancialRecord(FinancialRecord record) {
+    _financialRecords.insert(0, record);
+    notifyListeners();
+  }
+
+  void addReview(ReviewModel review) {
+    _reviews.insert(0, review);
+    notifyListeners();
+  }
+
+  void submitComplaint(ComplaintModel complaint) {
+    _complaints.insert(0, complaint);
+    notifyListeners();
+  }
+
+  void updateComplaintStatus(String id, ComplaintStatus status) {
+    final idx = _complaints.indexWhere((c) => c.id == id);
+    if (idx >= 0) {
+      _complaints[idx].status = status;
+      notifyListeners();
+    }
+  }
+
+  double getAverageRatingForFisherman(String fishermanId) {
+    final fisherReviews = _reviews.where((r) => r.fishermanId == fishermanId).toList();
+    if (fisherReviews.isEmpty) return 4.9;
+    double sum = 0;
+    for (var r in fisherReviews) {
+      sum += r.overallRating;
+    }
+    return sum / fisherReviews.length;
+  }
+
+  double get totalDisbursedFunds {
+    double total = 0;
+    for (var o in _orders) {
+      if (o.status == OrderStatus.pesananSelesai) {
+        total += o.itemsTotalPrice;
+      }
+    }
+    for (var f in _financialRecords) {
+      if (f.type == FinancialType.pemasukan) {
+        total += f.amount;
+      }
+    }
+    return total;
+  }
+
+  double get totalPendingFunds {
+    double total = 0;
+    for (var o in _orders) {
+      if (o.status != OrderStatus.pesananSelesai) {
+        total += o.itemsTotalPrice;
+      }
+    }
+    return total;
+  }
+
+  double get totalDailyRevenue {
+    final now = DateTime.now();
+    double total = 0;
+    for (var o in _orders) {
+      if (o.orderDate.year == now.year && o.orderDate.month == now.month && o.orderDate.day == now.day) {
+        total += o.itemsTotalPrice;
+      }
+    }
+    for (var f in _financialRecords) {
+      if (f.type == FinancialType.pemasukan && f.date.year == now.year && f.date.month == now.month && f.date.day == now.day) {
+        total += f.amount;
+      }
+    }
+    return total;
+  }
+
+  double get totalWeeklyRevenue {
+    final now = DateTime.now();
+    double total = 0;
+    for (var o in _orders) {
+      if (o.orderDate.isAfter(now.subtract(const Duration(days: 7)))) {
+        total += o.itemsTotalPrice;
+      }
+    }
+    for (var f in _financialRecords) {
+      if (f.type == FinancialType.pemasukan && f.date.isAfter(now.subtract(const Duration(days: 7)))) {
+        total += f.amount;
+      }
+    }
+    return total;
+  }
+
+  double get totalMonthlyRevenue {
+    final now = DateTime.now();
+    double total = 0;
+    for (var o in _orders) {
+      if (o.orderDate.year == now.year && o.orderDate.month == now.month) {
+        total += o.itemsTotalPrice;
+      }
+    }
+    for (var f in _financialRecords) {
+      if (f.type == FinancialType.pemasukan && f.date.year == now.year && f.date.month == now.month) {
+        total += f.amount;
+      }
+    }
+    return total;
+  }
 
   List<FishItem> get smartRecommendations {
     List<FishItem> sorted = List.from(_fishList);
@@ -57,6 +187,7 @@ class NetlayanStore extends ChangeNotifier {
         pricePerKg: 35000,
         stockKg: 120.0,
         imageUrl: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/products/ikan_tongkol.jpg',
         catchDate: DateTime.now().subtract(const Duration(hours: 3)),
         portLocation: 'Pelabuhan Muara Padang',
         description: 'Ikan tongkol segar hasil tangkapan kapal KM Netlayan Utama di perairan Mentawai. Daging padat dan manis.',
@@ -72,6 +203,7 @@ class NetlayanStore extends ChangeNotifier {
         pricePerKg: 75000,
         stockKg: 45.0,
         imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/products/ikan_kakap_merah.jpg',
         catchDate: DateTime.now().subtract(const Duration(hours: 4)),
         portLocation: 'Pelabuhan Bungus Padang',
         description: 'Kakap merah segar kualitas ekspor, sangat empuk untuk Gulai Kepala Kakap Khas Minang.',
@@ -87,6 +219,7 @@ class NetlayanStore extends ChangeNotifier {
         pricePerKg: 90000,
         stockKg: 30.0,
         imageUrl: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/products/udang_vaname.jpg',
         catchDate: DateTime.now().subtract(const Duration(hours: 2)),
         portLocation: 'Dermaga Teluk Bayur',
         description: 'Udang vaname ukuran besar (size 30), kondisi sangat segar dan gurih manis.',
@@ -102,6 +235,7 @@ class NetlayanStore extends ChangeNotifier {
         pricePerKg: 65000,
         stockKg: 50.0,
         imageUrl: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/products/cumi_cumi.jpg',
         catchDate: DateTime.now().subtract(const Duration(hours: 5)),
         portLocation: 'Dermaga Teluk Bayur',
         description: 'Cumi segar tanpa bahan pengawet, kenyal dan gurih saat digoreng tepung crispy.',
@@ -117,6 +251,7 @@ class NetlayanStore extends ChangeNotifier {
         pricePerKg: 85000,
         stockKg: 200.0,
         imageUrl: 'https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/products/ikan_tuna.jpg',
         catchDate: DateTime.now().subtract(const Duration(hours: 6)),
         portLocation: 'Pelabuhan Carocok Painan',
         description: 'Tuna segar kualitias sashimi, ditangkap dengan pancing ulur ramah lingkungan.',
@@ -133,7 +268,8 @@ class NetlayanStore extends ChangeNotifier {
         fishCategory: 'Ikan Laut',
         cookingTime: '35 Menit',
         difficulty: 'Mudah',
-        imageUrl: 'https://images.unsplash.com/photo-1534483509719-3feaee7c30da?w=600&auto=format&fit=crop&q=80',
+        imageUrl: 'https://images.unsplash.com/photo-1541544741938-0af808871cc0?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/recipes/asam_padeh_tongkol.jpg',
         description: 'Masakan khas Sumatera Barat dengan rasa gurih asam dan pedas rempah yang meresap sempurna ke serat daging ikan tongkol segar.',
         ingredients: [
           '1 Kg Ikan Tongkol Segar Tangkapan Subuh',
@@ -159,7 +295,8 @@ class NetlayanStore extends ChangeNotifier {
         fishCategory: 'Ikan Karang',
         cookingTime: '45 Menit',
         difficulty: 'Sedang',
-        imageUrl: 'https://images.unsplash.com/photo-1544551763-46a013bb70d5?w=600&auto=format&fit=crop&q=80',
+        imageUrl: 'https://images.unsplash.com/photo-1626500155142-2b0b5c119eab?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/recipes/gulai_kepala_kakap.jpg',
         description: 'Hidangan populer di Rumah Makan Padang, kepala kakap merah dengan kuah gulai kental beraroma jeruk purut dan ruku-ruku.',
         ingredients: [
           '1 Kg Ikan Kakap Merah Super segar',
@@ -184,6 +321,7 @@ class NetlayanStore extends ChangeNotifier {
         cookingTime: '20 Menit',
         difficulty: 'Sangat Mudah',
         imageUrl: 'https://images.unsplash.com/photo-1565680018434-b513d5e5fd47?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/recipes/udang_balado_petai.jpg',
         description: 'Udang vaname segar rasa manis gurih alami ditumis cepat dengan sambal balado merah pedas dan aroma petai yang mantap.',
         ingredients: [
           '500g Udang Vaname Segar Laut',
@@ -206,7 +344,8 @@ class NetlayanStore extends ChangeNotifier {
         fishCategory: 'Udang & Cumi',
         cookingTime: '15 Menit',
         difficulty: 'Sangat Mudah',
-        imageUrl: 'https://images.unsplash.com/photo-1599488615731-7e5c2823ff28?w=600&auto=format&fit=crop&q=80',
+        imageUrl: 'https://images.unsplash.com/photo-1626777552726-4a6b54c97e46?w=600&auto=format&fit=crop&q=80',
+        imagePath: 'assets/images/recipes/cumi_goreng_tepung.jpg',
         description: 'Cumi cumi dipotong cincin dibalut tepung berbumbu gurih renyah, favorit anak-anak dan keluarga.',
         ingredients: [
           '500g Cumi-Cumi Segar Jarum',
@@ -251,6 +390,165 @@ class NetlayanStore extends ChangeNotifier {
         orderDate: DateTime.now().subtract(const Duration(hours: 2)),
       ),
     );
+
+    // Default Trade Price Regulations (Kementerian Perdagangan)
+    _tradeRegulations.addAll([
+      TradePriceRegulation(
+        category: 'Ikan Laut',
+        maxPricePerKg: 45000,
+        regulationNumber: 'Permendag No. 12/M-DAG/PER/2024',
+        lastUpdated: DateTime.now(),
+      ),
+      TradePriceRegulation(
+        category: 'Ikan Karang',
+        maxPricePerKg: 85000,
+        regulationNumber: 'Permendag No. 12/M-DAG/PER/2024',
+        lastUpdated: DateTime.now(),
+      ),
+      TradePriceRegulation(
+        category: 'Udang & Cumi',
+        maxPricePerKg: 100000,
+        regulationNumber: 'Permendag No. 12/M-DAG/PER/2024',
+        lastUpdated: DateTime.now(),
+      ),
+      TradePriceRegulation(
+        category: 'Ikan Besar',
+        maxPricePerKg: 95000,
+        regulationNumber: 'Permendag No. 12/M-DAG/PER/2024',
+        lastUpdated: DateTime.now(),
+      ),
+    ]);
+
+    // Default Financial Records (Pembukuan Nelayan)
+    _financialRecords.addAll([
+      FinancialRecord(
+        id: 'fin_1',
+        title: 'Beli Solar BBM Kapal (30 Liter)',
+        amount: 300000,
+        type: FinancialType.pengeluaran,
+        date: DateTime.now().subtract(const Duration(days: 1)),
+        category: 'BBM Solar',
+      ),
+      FinancialRecord(
+        id: 'fin_2',
+        title: 'Beli Es Batu Kristal (5 Karung)',
+        amount: 75000,
+        type: FinancialType.pengeluaran,
+        date: DateTime.now().subtract(const Duration(days: 2)),
+        category: 'Es Batu',
+      ),
+      FinancialRecord(
+        id: 'fin_3',
+        title: 'Penjualan Tambahan Tunai di Dermaga',
+        amount: 450000,
+        type: FinancialType.pemasukan,
+        date: DateTime.now().subtract(const Duration(days: 3)),
+        category: 'Penjualan Langsung',
+      ),
+    ]);
+
+    // Default Reviews (Ulasan & Rating)
+    _reviews.addAll([
+      ReviewModel(
+        id: 'rev_1',
+        orderId: 'ORD-20261111-001',
+        buyerId: 'pembeli_01',
+        buyerName: 'Swalayan Grand Lucky Bukittinggi',
+        fishermanId: 'nelayan_01',
+        fishTitle: 'Ikan Tongkol Segar Tangkapan Subuh',
+        freshnessRating: 5.0,
+        deliveryRating: 5.0,
+        weightRating: 5.0,
+        overallRating: 5.0,
+        comment: 'Ikan sangat segar, pengiriman subuh tepat waktu menggunakan cold chain, dan timbangan sangat jujur dan akurat!',
+        date: DateTime.now().subtract(const Duration(days: 1)),
+      ),
+      ReviewModel(
+        id: 'rev_2',
+        orderId: 'ORD-20261110-002',
+        buyerId: 'pembeli_02',
+        buyerName: 'Restoran Seafood Bahari Padang',
+        fishermanId: 'nelayan_01',
+        fishTitle: 'Ikan Kakap Merah Super',
+        freshnessRating: 4.8,
+        deliveryRating: 5.0,
+        weightRating: 5.0,
+        overallRating: 4.9,
+        comment: 'Kualitas kakap merah juara, daging manis padat. Sangat memuaskan untuk menu restoran kami.',
+        date: DateTime.now().subtract(const Duration(days: 3)),
+      ),
+    ]);
+
+    // Default Complaints / Warranty Claims
+    _complaints.addAll([
+      ComplaintModel(
+        id: 'comp_1',
+        orderId: 'ORD-20261109-005',
+        buyerId: 'pembeli_02',
+        buyerName: 'Restoran Seafood Bahari',
+        issueType: 'Timbangan kurang sedikit dari pesanan',
+        description: 'Pesanan cumi kurang sekitar 200 gram dari total 10 kg yang dipesan.',
+        status: ComplaintStatus.selesai,
+        claimDate: DateTime.now().subtract(const Duration(days: 4)),
+        refundAmount: 25000,
+      ),
+    ]);
+
+    // Default Export Reports (Laporan Ekspor Kemendag)
+    _exportReports.addAll([
+      ExportReportModel(
+        id: 'exp_1',
+        fishCategory: 'Ikan Besar (Tuna Yellowfin)',
+        volumeTon: 45.5,
+        destinationCountry: 'Jepang (Tokyo & Osaka)',
+        estimatedValueUsd: 380000,
+        date: DateTime.now().subtract(const Duration(days: 2)),
+        status: 'Telah Diekspor',
+      ),
+      ExportReportModel(
+        id: 'exp_2',
+        fishCategory: 'Udang & Cumi (Vaname Premium)',
+        volumeTon: 28.0,
+        destinationCountry: 'Amerika Serikat (Seattle)',
+        estimatedValueUsd: 250000,
+        date: DateTime.now().subtract(const Duration(days: 5)),
+        status: 'Dalam Pengapalan',
+      ),
+      ExportReportModel(
+        id: 'exp_3',
+        fishCategory: 'Ikan Karang (Kakap Merah)',
+        volumeTon: 15.2,
+        destinationCountry: 'Singapura',
+        estimatedValueUsd: 140000,
+        date: DateTime.now().subtract(const Duration(days: 8)),
+        status: 'Telah Diekspor',
+      ),
+    ]);
+  }
+
+  double getMaxPriceForCategory(String category) {
+    final reg = _tradeRegulations.firstWhere(
+      (r) => r.category.toLowerCase() == category.toLowerCase(),
+      orElse: () => TradePriceRegulation(category: category, maxPricePerKg: 1000000, regulationNumber: 'Standar Umum', lastUpdated: DateTime.now()),
+    );
+    return reg.maxPricePerKg;
+  }
+
+  void updateRegulation(String category, double newMaxPrice, String regulationNumber) {
+    final idx = _tradeRegulations.indexWhere((r) => r.category.toLowerCase() == category.toLowerCase());
+    if (idx >= 0) {
+      _tradeRegulations[idx].maxPricePerKg = newMaxPrice;
+      _tradeRegulations[idx].regulationNumber = regulationNumber;
+      _tradeRegulations[idx].lastUpdated = DateTime.now();
+    } else {
+      _tradeRegulations.add(TradePriceRegulation(
+        category: category,
+        maxPricePerKg: newMaxPrice,
+        regulationNumber: regulationNumber,
+        lastUpdated: DateTime.now(),
+      ));
+    }
+    notifyListeners();
   }
 
   void setCurrentUser(UserModel user) {
@@ -258,9 +556,28 @@ class NetlayanStore extends ChangeNotifier {
     notifyListeners();
   }
 
+  void toggleFavorite(String fishId) {
+    final idx = _fishList.indexWhere((f) => f.id == fishId);
+    if (idx >= 0) {
+      _fishList[idx].isFavorite = !_fishList[idx].isFavorite;
+      notifyListeners();
+    }
+  }
+
   void addFish(FishItem fish) {
     _fishList.insert(0, fish);
     notifyListeners();
+  }
+
+  void verifyFishGrade(String fishId, String grade, String vesselName, String fishingZone) {
+    int idx = _fishList.indexWhere((f) => f.id == fishId);
+    if (idx >= 0) {
+      _fishList[idx].qualityGrade = grade;
+      _fishList[idx].vesselName = vesselName;
+      _fishList[idx].fishingZone = fishingZone;
+      _fishList[idx].isVerifiedByTpi = true;
+      notifyListeners();
+    }
   }
 
   void removeFish(String fishId) {
@@ -272,9 +589,44 @@ class NetlayanStore extends ChangeNotifier {
     int existingIndex = _cart.indexWhere((item) => item.fish.id == fish.id);
     if (existingIndex >= 0) {
       _cart[existingIndex].quantityKg += quantityKg;
+      _cart[existingIndex].isSelected = true;
     } else {
-      _cart.add(CartItem(fish: fish, quantityKg: quantityKg));
+      _cart.add(CartItem(fish: fish, quantityKg: quantityKg, isSelected: true));
     }
+    notifyListeners();
+  }
+
+  bool get isAllCartSelected => _cart.isNotEmpty && _cart.every((item) => item.isSelected);
+  List<CartItem> get selectedCartItems => _cart.where((item) => item.isSelected).toList();
+  double get selectedCartTotalPrice => selectedCartItems.fold(0, (sum, item) => sum + item.totalPrice);
+  int get selectedCartCount => selectedCartItems.length;
+
+  void toggleCartItemSelection(String fishId) {
+    int index = _cart.indexWhere((item) => item.fish.id == fishId);
+    if (index >= 0) {
+      _cart[index].isSelected = !_cart[index].isSelected;
+      notifyListeners();
+    }
+  }
+
+  void toggleFishermanSelection(String fishermanId, bool isSelected) {
+    for (var item in _cart) {
+      if (item.fish.fishermanId == fishermanId) {
+        item.isSelected = isSelected;
+      }
+    }
+    notifyListeners();
+  }
+
+  void toggleSelectAllCart(bool isSelected) {
+    for (var item in _cart) {
+      item.isSelected = isSelected;
+    }
+    notifyListeners();
+  }
+
+  void removeSelectedCartItems() {
+    _cart.removeWhere((item) => item.isSelected);
     notifyListeners();
   }
 
@@ -308,9 +660,15 @@ class NetlayanStore extends ChangeNotifier {
     required String courierName,
     required double shippingFee,
     required String paymentMethod,
+    List<CartItem>? customItems,
   }) {
     final orderId = 'ORD-${DateTime.now().millisecondsSinceEpoch.toString().substring(5)}';
     final qrisPayload = '00020101021226680014ID.NETLAYAN.WWW0118${orderId}5204581253033605802ID5910NETLAYAN ID6006PADANG61052511162070703A0163044F8E';
+
+    final itemsToOrder = customItems ?? _cart;
+    final itemsTotal = customItems != null
+        ? customItems.fold(0.0, (sum, item) => sum + item.totalPrice)
+        : cartTotalPrice;
 
     final newOrder = OrderModel(
       id: orderId,
@@ -319,8 +677,8 @@ class NetlayanStore extends ChangeNotifier {
       buyerPhone: buyerPhone,
       buyerCity: buyerCity,
       deliveryAddress: deliveryAddress,
-      items: List.from(_cart),
-      itemsTotalPrice: cartTotalPrice,
+      items: List.from(itemsToOrder),
+      itemsTotalPrice: itemsTotal,
       shippingFee: shippingFee,
       courierName: courierName,
       paymentMethod: paymentMethod,
@@ -330,7 +688,9 @@ class NetlayanStore extends ChangeNotifier {
     );
 
     _orders.insert(0, newOrder);
-    _cart.clear();
+    if (customItems == null) {
+      _cart.clear();
+    }
     notifyListeners();
     return newOrder;
   }
@@ -339,6 +699,23 @@ class NetlayanStore extends ChangeNotifier {
     int idx = _orders.indexWhere((o) => o.id == orderId);
     if (idx >= 0) {
       _orders[idx].status = newStatus;
+      notifyListeners();
+    }
+  }
+
+  void completeOrderWithEpod(String orderId, EpodModel epod) {
+    int idx = _orders.indexWhere((o) => o.id == orderId);
+    if (idx >= 0) {
+      _orders[idx].status = OrderStatus.pesananSelesai;
+      _orders[idx].epod = epod;
+      notifyListeners();
+    }
+  }
+
+  void updateCoolingTemperature(String orderId, double temp) {
+    int idx = _orders.indexWhere((o) => o.id == orderId);
+    if (idx >= 0) {
+      _orders[idx].coolingBoxTemp = temp;
       notifyListeners();
     }
   }

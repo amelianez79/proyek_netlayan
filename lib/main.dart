@@ -1,12 +1,19 @@
-import 'screens/recipe_screen.dart';
 import 'package:flutter/material.dart';
+import 'package:intl/date_symbol_data_local.dart';
 import 'models/netlayan_models.dart';
 import 'providers/netlayan_store.dart';
+import 'screens/kemendag_dashboard.dart';
+import 'screens/kurir_dashboard.dart';
 import 'screens/login_screen.dart';
 import 'screens/nelayan_dashboard.dart';
+import 'screens/pembudidaya_dashboard.dart';
 import 'screens/pembeli_dashboard.dart';
+import 'screens/tpi_dashboard.dart';
+import 'theme/netlayan_theme.dart';
 
-void main() {
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await initializeDateFormatting('id_ID', null);
   runApp(const NetlayanApp());
 }
 
@@ -26,20 +33,7 @@ class _NetlayanAppState extends State<NetlayanApp> {
     return MaterialApp(
       title: 'NETLAYAN',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        useMaterial3: true,
-        primaryColor: const Color(0xFFE91E63),
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFFE91E63),
-          primary: const Color(0xFFE91E63),
-          secondary: const Color(0xFFEC407A),
-        ),
-        scaffoldBackgroundColor: const Color(0xFFFFF0F5),
-        appBarTheme: const AppBarTheme(
-          centerTitle: false,
-          elevation: 0,
-        ),
-      ),
+      theme: NetlayanTheme.getThemeForRole(_store.currentUser?.role),
       home: AnimatedBuilder(
         animation: _store,
         builder: (context, _) {
@@ -63,6 +57,42 @@ class _NetlayanAppState extends State<NetlayanApp> {
                 });
               },
             );
+          } else if (_store.currentUser!.role == UserRole.pembudidaya) {
+            return PembudidayaDashboard(
+              store: _store,
+              onLogout: () {
+                setState(() {
+                  _isLoggedIn = false;
+                });
+              },
+            );
+          } else if (_store.currentUser!.role == UserRole.kementerianPerdagangan) {
+            return KemendagDashboard(
+              store: _store,
+              onLogout: () {
+                setState(() {
+                  _isLoggedIn = false;
+                });
+              },
+            );
+          } else if (_store.currentUser!.role == UserRole.kurirLogistik) {
+            return KurirDashboard(
+              store: _store,
+              onLogout: () {
+                setState(() {
+                  _isLoggedIn = false;
+                });
+              },
+            );
+          } else if (_store.currentUser!.role == UserRole.petugasTpi) {
+            return TpiDashboard(
+              store: _store,
+              onLogout: () {
+                setState(() {
+                  _isLoggedIn = false;
+                });
+              },
+            );
           } else {
             return PembeliDashboard(
               store: _store,
@@ -78,4 +108,3 @@ class _NetlayanAppState extends State<NetlayanApp> {
     );
   }
 }
-

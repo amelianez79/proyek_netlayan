@@ -44,32 +44,64 @@ class _LoginScreenState extends State<LoginScreen> {
         _emailController.text = 'syamsul@netlayan.id';
         _cityController.text = 'Kota Padang';
         _addressController.text = 'Jl. Dermaga TPI Muara Padang No. 12';
-      } else {
+        _portController.text = 'Pelabuhan Muara Padang';
+      } else if (role == UserRole.pembudidaya) {
+        _nameController.text = 'Pak Budi (Pembudidaya Tambak)';
+        _emailController.text = 'budi.tambak@netlayan.id';
+        _cityController.text = 'Kab. Agam';
+        _addressController.text = 'Kawasan Tambak Air Tawar Maninjau';
+        _portController.text = 'Kolam Bioflok Maninjau';
+      } else if (role == UserRole.pembeli) {
         _nameController.text = 'Swalayan Grand Lucky';
         _emailController.text = 'grandlucky@swalayan.com';
         _cityController.text = 'Kota Bukittinggi';
         _addressController.text = 'Jl. Sudirman No. 45, Bukittinggi';
+      } else if (role == UserRole.kementerianPerdagangan) {
+        _nameController.text = 'Ibu Dra. Hj. Ratna Sari (Kemendag)';
+        _emailController.text = 'kemendag@trade.go.id';
+        _cityController.text = 'Jakarta Pusat';
+        _addressController.text = 'Jl. M.I. Ridwan Rais No. 5';
+      } else if (role == UserRole.kurirLogistik) {
+        _nameController.text = 'Budi (Sopir Kargo Cold Chain)';
+        _emailController.text = 'budi.logistik@netlayan.id';
+        _cityController.text = 'Kota Padang';
+        _addressController.text = 'Pool Truk Pendingin TPI Muara Padang';
+        _portController.text = 'Pool Truk Logistik Padang';
+      } else {
+        _nameController.text = 'Kapten M. Ridwan (Syahbandar & Verifikator TPI)';
+        _emailController.text = 'syahbandar.tpi@netlayan.id';
+        _cityController.text = 'Kota Padang';
+        _addressController.text = 'Kantor Syahbandar & TPI Muara Padang';
+        _portController.text = 'Pelabuhan Muara Padang';
       }
     });
   }
 
   void _handleLogin() {
     final user = UserModel(
-      id: _selectedRole == UserRole.nelayan ? 'nelayan_01' : 'pembeli_01',
+      id: _selectedRole == UserRole.nelayan 
+          ? 'nelayan_01' 
+          : (_selectedRole == UserRole.pembudidaya
+              ? 'pembudidaya_01'
+              : (_selectedRole == UserRole.pembeli 
+                  ? 'pembeli_01' 
+                  : (_selectedRole == UserRole.kementerianPerdagangan 
+                      ? 'kemendag_01' 
+                      : (_selectedRole == UserRole.kurirLogistik ? 'kurir_01' : 'tpi_01')))),
       name: _nameController.text.trim(),
       email: _emailController.text.trim(),
       phone: _phoneController.text.trim(),
       role: _selectedRole,
       city: _cityController.text.trim(),
       address: _addressController.text.trim(),
-      portLocation: _selectedRole == UserRole.nelayan ? _portController.text.trim() : null,
+      portLocation: _selectedRole == UserRole.nelayan || _selectedRole == UserRole.pembudidaya || _selectedRole == UserRole.kurirLogistik || _selectedRole == UserRole.petugasTpi ? _portController.text.trim() : null,
     );
 
     widget.store.setCurrentUser(user);
     ScaffoldMessenger.of(context).showSnackBar(
       SnackBar(
-        content: Text('Selamat datang, ${user.name}! (Role: ${user.role == UserRole.nelayan ? 'Nelayan' : 'Pembeli/Swalayan'})'),
-        backgroundColor: const Color(0xFFE91E63),
+        content: Text('Selamat datang, ${user.name}!'),
+        backgroundColor: const Color(0xFF005B96),
       ),
     );
     widget.onLoginSuccess();
@@ -78,9 +110,14 @@ class _LoginScreenState extends State<LoginScreen> {
   @override
   Widget build(BuildContext context) {
     final isNelayan = _selectedRole == UserRole.nelayan;
+    final isPembudidaya = _selectedRole == UserRole.pembudidaya;
+    final isPembeli = _selectedRole == UserRole.pembeli;
+    final isKemendag = _selectedRole == UserRole.kementerianPerdagangan;
+    final isKurir = _selectedRole == UserRole.kurirLogistik;
+    final isTpi = _selectedRole == UserRole.petugasTpi;
 
     return Scaffold(
-      backgroundColor: const Color(0xFFFFF0F5),
+      backgroundColor: const Color(0xFFF4F8FA),
       body: SafeArea(
         child: Center(
           child: SingleChildScrollView(
@@ -92,11 +129,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 Container(
                   padding: const EdgeInsets.all(16),
                   decoration: BoxDecoration(
-                    color: const Color(0xFFE91E63),
+                    color: const Color(0xFF005B96),
                     shape: BoxShape.circle,
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.pink.withValues(alpha: 0.3),
+                        color: Colors.blue.withValues(alpha: 0.3),
                         blurRadius: 15,
                         offset: const Offset(0, 5),
                       )
@@ -115,14 +152,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     letterSpacing: 2,
-                    color: Color(0xFFE91E63),
+                    color: Color(0xFF005B96),
                   ),
                 ),
                 const Text(
-                  'Koneksi Nelayan & Pembeli Hasil Tangkapan',
+                  'Koneksi Nelayan, Pembudidaya & Pembeli',
                   style: TextStyle(
                     fontSize: 14,
-                    color: Color(0xFFAD1457),
+                    color: Color(0xFF00A8CC),
                   ),
                 ),
                 const SizedBox(height: 32),
@@ -145,37 +182,68 @@ class _LoginScreenState extends State<LoginScreen> {
                           style: TextStyle(
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: Color(0xFF880E4F),
+                            color: Color(0xFF005B96),
                           ),
                         ),
                         const SizedBox(height: 16),
 
-                        // Role Selector Switcher
+                        // Role Selector Switcher (6 Roles)
                         Row(
                           children: [
                             Expanded(
                               child: GestureDetector(
                                 onTap: () => _switchRole(UserRole.nelayan),
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1),
                                   decoration: BoxDecoration(
-                                    color: isNelayan ? const Color(0xFFE91E63) : const Color(0xFFFCE4EC),
-                                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(12)),
+                                    color: isNelayan ? const Color(0xFF005B96) : const Color(0xFFE0F7FA),
+                                    borderRadius: const BorderRadius.horizontal(left: Radius.circular(10)),
                                   ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
                                         Icons.phishing,
-                                        color: isNelayan ? Colors.white : const Color(0xFFC2185B),
-                                        size: 20,
+                                        color: isNelayan ? Colors.white : const Color(0xFF005B96),
+                                        size: 14,
                                       ),
-                                      const SizedBox(width: 8),
+                                      const SizedBox(height: 3),
                                       Text(
                                         'Nelayan',
                                         style: TextStyle(
+                                          fontSize: 8,
                                           fontWeight: FontWeight.bold,
-                                          color: isNelayan ? Colors.white : const Color(0xFFC2185B),
+                                          color: isNelayan ? Colors.white : const Color(0xFF005B96),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () => _switchRole(UserRole.pembudidaya),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1),
+                                  decoration: BoxDecoration(
+                                    color: isPembudidaya ? const Color(0xFF005B96) : const Color(0xFFE0F7FA),
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.water,
+                                        color: isPembudidaya ? Colors.white : const Color(0xFF005B96),
+                                        size: 14,
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        'Tambak',
+                                        style: TextStyle(
+                                          fontSize: 8,
+                                          fontWeight: FontWeight.bold,
+                                          color: isPembudidaya ? Colors.white : const Color(0xFF005B96),
                                         ),
                                       ),
                                     ],
@@ -187,25 +255,116 @@ class _LoginScreenState extends State<LoginScreen> {
                               child: GestureDetector(
                                 onTap: () => _switchRole(UserRole.pembeli),
                                 child: Container(
-                                  padding: const EdgeInsets.symmetric(vertical: 12),
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1),
                                   decoration: BoxDecoration(
-                                    color: !isNelayan ? const Color(0xFFEC407A) : const Color(0xFFFCE4EC),
-                                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(12)),
+                                    color: isPembeli ? const Color(0xFF005B96) : const Color(0xFFE0F7FA),
                                   ),
-                                  child: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Icon(
                                         Icons.storefront,
-                                        color: !isNelayan ? Colors.white : const Color(0xFFC2185B),
-                                        size: 20,
+                                        color: isPembeli ? Colors.white : const Color(0xFF005B96),
+                                        size: 14,
                                       ),
-                                      const SizedBox(width: 8),
+                                      const SizedBox(height: 3),
                                       Text(
-                                        'Pembeli / Swalayan',
+                                        'Pembeli',
                                         style: TextStyle(
+                                          fontSize: 8,
                                           fontWeight: FontWeight.bold,
-                                          color: !isNelayan ? Colors.white : const Color(0xFFC2185B),
+                                          color: isPembeli ? Colors.white : const Color(0xFF005B96),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () => _switchRole(UserRole.kementerianPerdagangan),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1),
+                                  decoration: BoxDecoration(
+                                    color: isKemendag ? const Color(0xFF005B96) : const Color(0xFFE0F7FA),
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.account_balance,
+                                        color: isKemendag ? Colors.white : const Color(0xFF005B96),
+                                        size: 14,
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        'Kemendag',
+                                        style: TextStyle(
+                                          fontSize: 8,
+                                          fontWeight: FontWeight.bold,
+                                          color: isKemendag ? Colors.white : const Color(0xFF005B96),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () => _switchRole(UserRole.kurirLogistik),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1),
+                                  decoration: BoxDecoration(
+                                    color: isKurir ? const Color(0xFF005B96) : const Color(0xFFE0F7FA),
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.local_shipping,
+                                        color: isKurir ? Colors.white : const Color(0xFF005B96),
+                                        size: 14,
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        'Kurir',
+                                        style: TextStyle(
+                                          fontSize: 8,
+                                          fontWeight: FontWeight.bold,
+                                          color: isKurir ? Colors.white : const Color(0xFF005B96),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            Expanded(
+                              child: GestureDetector(
+                                onTap: () => _switchRole(UserRole.petugasTpi),
+                                child: Container(
+                                  padding: const EdgeInsets.symmetric(vertical: 8, horizontal: 1),
+                                  decoration: BoxDecoration(
+                                    color: isTpi ? const Color(0xFF005B96) : const Color(0xFFE0F7FA),
+                                    borderRadius: const BorderRadius.horizontal(right: Radius.circular(10)),
+                                  ),
+                                  child: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [
+                                      Icon(
+                                        Icons.verified_user,
+                                        color: isTpi ? Colors.white : const Color(0xFF005B96),
+                                        size: 14,
+                                      ),
+                                      const SizedBox(height: 3),
+                                      Text(
+                                        'TPI',
+                                        style: TextStyle(
+                                          fontSize: 8,
+                                          fontWeight: FontWeight.bold,
+                                          color: isTpi ? Colors.white : const Color(0xFF005B96),
                                         ),
                                       ),
                                     ],
@@ -215,84 +374,75 @@ class _LoginScreenState extends State<LoginScreen> {
                             ),
                           ],
                         ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 20),
 
-                        // Input Fields
                         TextField(
                           controller: _nameController,
-                          decoration: InputDecoration(
-                            labelText: isNelayan ? 'Nama Lengkap Nelayan' : 'Nama Pembeli / Nama Swalayan',
-                            prefixIcon: const Icon(Icons.person, color: Color(0xFFE91E63)),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          decoration: const InputDecoration(
+                            labelText: 'Nama Pengguna',
+                            prefixIcon: Icon(Icons.person),
+                            border: OutlineInputBorder(),
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 12),
+                        TextField(
+                          controller: _emailController,
+                          decoration: const InputDecoration(
+                            labelText: 'Email',
+                            prefixIcon: Icon(Icons.email),
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
                         TextField(
                           controller: _phoneController,
-                          keyboardType: TextInputType.phone,
-                          decoration: InputDecoration(
-                            labelText: 'Nomor WhatsApp / HP',
-                            prefixIcon: const Icon(Icons.phone, color: Color(0xFFE91E63)),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          decoration: const InputDecoration(
+                            labelText: 'Nomor Telepon',
+                            prefixIcon: Icon(Icons.phone),
+                            border: OutlineInputBorder(),
                           ),
                         ),
-                        const SizedBox(height: 14),
+                        const SizedBox(height: 12),
                         TextField(
                           controller: _cityController,
-                          decoration: InputDecoration(
-                            labelText: isNelayan ? 'Kota / Kabupaten Domisili' : 'Kota Tujuan Pengiriman (Bisa Luar Kota)',
-                            prefixIcon: const Icon(Icons.location_city, color: Color(0xFFE91E63)),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                          decoration: const InputDecoration(
+                            labelText: 'Kota / Kabupaten',
+                            prefixIcon: Icon(Icons.location_city),
+                            border: OutlineInputBorder(),
                           ),
                         ),
-                        const SizedBox(height: 14),
-                        if (isNelayan) ...[
+                        const SizedBox(height: 12),
+                        TextField(
+                          controller: _addressController,
+                          decoration: const InputDecoration(
+                            labelText: 'Alamat Lengkap',
+                            prefixIcon: Icon(Icons.home),
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                        const SizedBox(height: 12),
+                        if (_selectedRole == UserRole.nelayan || _selectedRole == UserRole.pembudidaya || _selectedRole == UserRole.kurirLogistik || _selectedRole == UserRole.petugasTpi)
                           TextField(
                             controller: _portController,
                             decoration: InputDecoration(
-                              labelText: 'Lokasi Pelabuhan / Dermaga Tangkapan',
-                              prefixIcon: const Icon(Icons.anchor, color: Color(0xFFE91E63)),
-                              border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
+                              labelText: _selectedRole == UserRole.pembudidaya ? 'Nama / Lokasi Kolam' : 'Pelabuhan / Pangkalan',
+                              prefixIcon: Icon(_selectedRole == UserRole.pembudidaya ? Icons.water : Icons.anchor),
+                              border: const OutlineInputBorder(),
                             ),
                           ),
-                          const SizedBox(height: 14),
-                        ],
-                        TextField(
-                          controller: _addressController,
-                          maxLines: 2,
-                          decoration: InputDecoration(
-                            labelText: 'Alamat Lengkap',
-                            prefixIcon: const Icon(Icons.map, color: Color(0xFFE91E63)),
-                            border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-                          ),
-                        ),
-                        const SizedBox(height: 24),
+                        const SizedBox(height: 20),
 
-                        // Login Button
                         ElevatedButton(
-                          onPressed: _handleLogin,
                           style: ElevatedButton.styleFrom(
-                            backgroundColor: isNelayan ? const Color(0xFFE91E63) : const Color(0xFFEC407A),
+                            backgroundColor: const Color(0xFF005B96),
                             foregroundColor: Colors.white,
-                            padding: const EdgeInsets.symmetric(vertical: 16),
-                            shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            elevation: 2,
+                            padding: const EdgeInsets.symmetric(vertical: 14),
+                            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                           ),
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Text(
-                                isNelayan ? 'Masuk Sbg Nelayan' : 'Masuk Sbg Pembeli',
-                                style: const TextStyle(
-                                  fontSize: 16,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              ),
-                              const SizedBox(width: 8),
-                              const Icon(Icons.arrow_forward),
-                            ],
+                          onPressed: _handleLogin,
+                          child: Text(
+                            'Masuk sebagai ${_selectedRole == UserRole.nelayan ? "Nelayan" : (_selectedRole == UserRole.pembudidaya ? "Pembudidaya Tambak" : (_selectedRole == UserRole.pembeli ? "Pembeli" : (_selectedRole == UserRole.kementerianPerdagangan ? "Kemendag" : (_selectedRole == UserRole.kurirLogistik ? "Kurir" : "Petugas TPI"))))}',
+                            style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ],

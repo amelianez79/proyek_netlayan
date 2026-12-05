@@ -74,7 +74,6 @@ class _KemendagDashboardState extends State<KemendagDashboard> {
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Berhasil memperbarui ketentuan HET ${reg.category} menjadi Rp ${newPrice.toStringAsFixed(0)}'),
                     backgroundColor: const Color(0xFF005B96),
                   ),
                 );
@@ -356,7 +355,6 @@ class _KemendagDashboardState extends State<KemendagDashboard> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Batas Maksimal: Rp ${reg.maxPricePerKg.toStringAsFixed(0)} / Kg',
                           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF005B96)),
                         ),
                         const SizedBox(height: 2),
@@ -456,14 +454,12 @@ class _KemendagDashboardState extends State<KemendagDashboard> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Harga Jual: Rp ${fish.pricePerKg.toStringAsFixed(0)} / Kg',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: isExceeding ? Colors.red : const Color(0xFF005B96),
                         ),
                       ),
                       Text(
-                        'Batas Kemendag: Rp ${maxAllowed.toStringAsFixed(0)} / Kg',
                         style: TextStyle(fontSize: 13, color: Colors.grey.shade700, fontWeight: FontWeight.w500),
                       ),
                     ],

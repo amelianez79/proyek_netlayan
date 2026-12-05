@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import '../models/netlayan_models.dart';
 import '../providers/netlayan_store.dart';
+import '../utils/format_rupiah.dart';
+import 'help_warranty_screen.dart';
+import 'review_submit_dialog.dart';
 
 class OrderTrackingScreen extends StatelessWidget {
   final NetlayanStore store;
@@ -34,16 +37,16 @@ class OrderTrackingScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
-                    Text(order.id, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFE91E63))),
+                    Text(order.id, style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF005B96))),
                     Container(
                       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                       decoration: BoxDecoration(
-                        color: const Color(0xFFFCE4EC),
+                        color: const Color(0xFFE0F7FA),
                         borderRadius: BorderRadius.circular(12),
                       ),
                       child: Text(
                         order.statusText,
-                        style: const TextStyle(fontSize: 11, color: Color(0xFFC2185B), fontWeight: FontWeight.bold),
+                        style: const TextStyle(fontSize: 11, color: Color(0xFF00A8CC), fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -56,8 +59,29 @@ class OrderTrackingScreen extends StatelessWidget {
                 Text('Alamat: ${order.deliveryAddress}', style: const TextStyle(fontSize: 12, color: Colors.black87)),
                 const SizedBox(height: 12),
 
+                // Live Cold-Chain Temperature Box
+                Container(
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: Colors.blue.shade50,
+                    borderRadius: BorderRadius.circular(10),
+                    border: Border.all(color: Colors.blue.shade200),
+                  ),
+                  child: Row(
+                    children: [
+                      const Icon(Icons.ac_unit, color: Colors.blue, size: 20),
+                      const SizedBox(width: 8),
+                      Text(
+                        'Suhu Boks Pendingin IoT: ${order.coolingBoxTemp.toStringAsFixed(1)}°C — Aman',
+                        style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 12, color: Colors.blue),
+                      ),
+                    ],
+                  ),
+                ),
+                const SizedBox(height: 12),
+
                 // Delivery Status Timeline
-                const Text('Lacak Status Pengiriman:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF880E4F))),
+                const Text('Lacak Status Pengiriman:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF005B96))),
                 const SizedBox(height: 8),
                 _buildTimelineStep('1', 'Pesanan Diterima & Lunas', 'Metode: ${order.paymentMethod}', true),
                 _buildTimelineStep(
@@ -68,14 +92,14 @@ class OrderTrackingScreen extends StatelessWidget {
                 ),
                 _buildTimelineStep(
                   '3',
-                  'Dalam Perjalanan Antar-Kota',
-                  'Estimasi Tiba di ${order.buyerCity} Subuh Ini',
+                  'Dalam Perjalanan Antar-Kota (Cold Chain)',
+                  'Suhu Terjaga ${order.coolingBoxTemp.toStringAsFixed(1)}°C',
                   order.status == OrderStatus.dalamPengiriman || order.status == OrderStatus.pesananSelesai,
                 ),
                 _buildTimelineStep(
                   '4',
-                  'Pesanan Selesai',
-                  'Ikan segar telah diterima di lokasi tujuan',
+                  'Pesanan Selesai (E-POD Verified)',
+                  order.epod != null ? 'Diterima oleh ${order.epod!.receiverName}' : 'Ikan segar telah diterima di lokasi tujuan',
                   order.status == OrderStatus.pesananSelesai,
                 ),
 
@@ -85,11 +109,51 @@ class OrderTrackingScreen extends StatelessWidget {
                   children: [
                     Text('Total Pembayaran:', style: TextStyle(color: Colors.grey.shade700)),
                     Text(
-                      'Rp ${order.grandTotal.toStringAsFixed(0)}',
-                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFFE91E63)),
+                      formatRupiah(order.grandTotal),
+                      style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: Color(0xFF005B96)),
                     ),
                   ],
                 ),
+                if (order.status == OrderStatus.pesananSelesai) ...[
+                  const SizedBox(height: 12),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: ElevatedButton.icon(
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFF005B96),
+                            foregroundColor: Colors.white,
+                          ),
+                          icon: const Icon(Icons.star, size: 16),
+                          label: const Text('Beri Ulasan'),
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (ctx) => ReviewSubmitDialog(store: store, order: order),
+                            );
+                          },
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            foregroundColor: const Color(0xFF005B96),
+                            side: const BorderSide(color: Color(0xFF005B96)),
+                          ),
+                          icon: const Icon(Icons.security, size: 16),
+                          label: const Text('Klaim Garansi'),
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(builder: (ctx) => HelpWarrantyScreen(store: store)),
+                            );
+                          },
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),
@@ -99,7 +163,7 @@ class OrderTrackingScreen extends StatelessWidget {
   }
 
   Widget _buildTimelineStep(String stepNumber, String title, String subtitle, bool isCompleted) {
-    final color = isCompleted ? const Color(0xFFE91E63) : Colors.grey;
+    final color = isCompleted ? const Color(0xFF005B96) : Colors.grey;
 
     return Padding(
       padding: const EdgeInsets.only(bottom: 10.0),
