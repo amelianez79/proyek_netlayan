@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/netlayan_models.dart';
 import '../providers/netlayan_store.dart';
-import '../utils/format_rupiah.dart';
 
 class KemendagDashboard extends StatefulWidget {
   final NetlayanStore store;
@@ -75,7 +74,6 @@ class _KemendagDashboardState extends State<KemendagDashboard> {
                 Navigator.pop(ctx);
                 ScaffoldMessenger.of(context).showSnackBar(
                   SnackBar(
-                    content: Text('Berhasil memperbarui ketentuan HET ${reg.category} menjadi ${formatRupiah(newPrice)}'),
                     backgroundColor: const Color(0xFF005B96),
                   ),
                 );
@@ -357,7 +355,6 @@ class _KemendagDashboardState extends State<KemendagDashboard> {
                         ),
                         const SizedBox(height: 4),
                         Text(
-                          'Batas Maksimal: ${formatRupiah(reg.maxPricePerKg)} / Kg',
                           style: const TextStyle(fontSize: 15, fontWeight: FontWeight.bold, color: Color(0xFF005B96)),
                         ),
                         const SizedBox(height: 2),
@@ -457,14 +454,12 @@ class _KemendagDashboardState extends State<KemendagDashboard> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        'Harga Jual: ${formatRupiah(fish.pricePerKg)} / Kg',
                         style: TextStyle(
                           fontWeight: FontWeight.bold,
                           color: isExceeding ? Colors.red : const Color(0xFF005B96),
                         ),
                       ),
                       Text(
-                        'Batas Kemendag: ${formatRupiah(maxAllowed)} / Kg',
                         style: TextStyle(fontSize: 13, color: Colors.grey.shade700, fontWeight: FontWeight.w500),
                       ),
                     ],
