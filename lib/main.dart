@@ -6,6 +6,7 @@ import 'screens/kemendag_dashboard.dart';
 import 'screens/kurir_dashboard.dart';
 import 'screens/login_screen.dart';
 import 'screens/nelayan_dashboard.dart';
+import 'screens/pembudidaya_dashboard.dart';
 import 'screens/pembeli_dashboard.dart';
 import 'screens/tpi_dashboard.dart';
 import 'theme/netlayan_theme.dart';
@@ -49,6 +50,15 @@ class _NetlayanAppState extends State<NetlayanApp> {
 
           if (_store.currentUser!.role == UserRole.nelayan) {
             return NelayanDashboard(
+              store: _store,
+              onLogout: () {
+                setState(() {
+                  _isLoggedIn = false;
+                });
+              },
+            );
+          } else if (_store.currentUser!.role == UserRole.pembudidaya) {
+            return PembudidayaDashboard(
               store: _store,
               onLogout: () {
                 setState(() {

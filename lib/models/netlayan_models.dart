@@ -1,4 +1,4 @@
-enum UserRole { nelayan, pembeli, kementerianPerdagangan, kurirLogistik, petugasTpi }
+enum UserRole { nelayan, pembudidaya, pembeli, kementerianPerdagangan, kurirLogistik, petugasTpi }
 
 enum OrderStatus {
   menungguKonfirmasi,

@@ -13,6 +13,10 @@ class NetlayanTheme {
       primaryColor = AppColors.primaryDarkDeepBlue;
       secondaryColor = AppColors.secondaryAqua;
       ctaColor = AppColors.secondaryAqua;
+    } else if (role == UserRole.pembudidaya) {
+      primaryColor = AppColors.primaryOceanBlue;
+      secondaryColor = AppColors.secondaryAqua;
+      ctaColor = AppColors.accentCoral;
     } else if (role == UserRole.kurirLogistik) {
       primaryColor = AppColors.primaryOceanBlue;
       secondaryColor = AppColors.successSeaGreen;
