@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../models/netlayan_models.dart';
 import '../providers/netlayan_store.dart';
 import 'cart_checkout_screen.dart';
-import 'help_warranty_screen.dart';
 import 'order_tracking_screen.dart';
 import 'recipe_screen.dart';
 
@@ -62,8 +61,8 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                       fit: BoxFit.cover,
                       errorBuilder: (c, e, s) => Container(
                         height: 180,
-                        color: Colors.blue.shade50,
-                        child: const Icon(Icons.set_meal, size: 60, color: Color(0xFF005B96)),
+                        color: Colors.pink.shade50,
+                        child: const Icon(Icons.set_meal, size: 60, color: Color(0xFFE91E63)),
                       ),
                     ),
                   ),
@@ -78,18 +77,18 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                     children: [
                       Text(
                         'Rp ${fish.pricePerKg.toStringAsFixed(0)} / Kg',
-                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF005B96)),
+                        style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFFE91E63)),
                       ),
                       const Spacer(),
                       Container(
                         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
                         decoration: BoxDecoration(
-                          color: const Color(0xFFE0F7FA),
+                          color: const Color(0xFFFCE4EC),
                           borderRadius: BorderRadius.circular(20),
                         ),
                         child: Text(
                           'Pelabuhan: ${fish.portLocation}',
-                          style: const TextStyle(fontSize: 12, color: Color(0xFF00A8CC), fontWeight: FontWeight.bold),
+                          style: const TextStyle(fontSize: 12, color: Color(0xFFC2185B), fontWeight: FontWeight.bold),
                         ),
                       ),
                     ],
@@ -104,37 +103,6 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                     fish.description,
                     style: const TextStyle(color: Colors.black87),
                   ),
-                  const SizedBox(height: 12),
-
-                  // Quality Grade & Catch Certificate Card for Supermarkets / Buyers
-                  Container(
-                    padding: const EdgeInsets.all(12),
-                    decoration: BoxDecoration(
-                      color: Colors.cyan.shade50,
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(color: Colors.cyan.shade200),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Row(
-                          children: [
-                            const Icon(Icons.verified, color: Color(0xFF006064), size: 18),
-                            const SizedBox(width: 6),
-                            Text(
-                              'Stempel TPI: ${fish.qualityGrade}',
-                              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF006064)),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(height: 6),
-                        const Text('📜 Surat Jalan & Catch Certificate (Traceability):', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 11, color: Color(0xFF00838F))),
-                        Text('• Nama Kapal: ${fish.vesselName}', style: const TextStyle(fontSize: 11)),
-                        Text('• Zona Penangkapan: ${fish.fishingZone}', style: const TextStyle(fontSize: 11)),
-                        Text('• Tanggal Bongkar Muat: ${fish.unloadingDate.day}/${fish.unloadingDate.month}/${fish.unloadingDate.year}', style: const TextStyle(fontSize: 11)),
-                      ],
-                    ),
-                  ),
                   const Divider(height: 24),
 
                   // Quantity Kg Selector
@@ -148,7 +116,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                       Row(
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.remove_circle_outline, color: Color(0xFF005B96)),
+                            icon: const Icon(Icons.remove_circle_outline, color: Color(0xFFE91E63)),
                             onPressed: selectedKg > 1
                                 ? () {
                                     setModalState(() {
@@ -162,7 +130,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                           ),
                           IconButton(
-                            icon: const Icon(Icons.add_circle_outline, color: Color(0xFF005B96)),
+                            icon: const Icon(Icons.add_circle_outline, color: Color(0xFFE91E63)),
                             onPressed: selectedKg < fish.stockKg
                                 ? () {
                                     setModalState(() {
@@ -186,14 +154,14 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                             const Text('Subtotal Harga', style: TextStyle(fontSize: 12, color: Colors.grey)),
                             Text(
                               'Rp ${totalPrice.toStringAsFixed(0)}',
-                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF005B96)),
+                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFFE91E63)),
                             ),
                           ],
                         ),
                       ),
                       ElevatedButton.icon(
                         style: ElevatedButton.styleFrom(
-                          backgroundColor: const Color(0xFF005B96),
+                          backgroundColor: const Color(0xFFE91E63),
                           foregroundColor: Colors.white,
                           padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
                           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -204,7 +172,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                           ScaffoldMessenger.of(context).showSnackBar(
                             SnackBar(
                               content: Text('${fish.title} ($selectedKg Kg) ditambahkan ke keranjang!'),
-                              backgroundColor: const Color(0xFF005B96),
+                              backgroundColor: const Color(0xFFE91E63),
                             ),
                           );
                         },
@@ -235,19 +203,9 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
             Text('Tujuan Pengiriman: ${user?.city ?? "Kota Bukittinggi"}', style: const TextStyle(fontSize: 12, color: Colors.white70)),
           ],
         ),
-        backgroundColor: const Color(0xFF005B96),
+        backgroundColor: const Color(0xFFE91E63),
         foregroundColor: Colors.white,
         actions: [
-          IconButton(
-            icon: const Icon(Icons.help_outline),
-            onPressed: () {
-              Navigator.push(
-                context,
-                MaterialPageRoute(builder: (ctx) => HelpWarrantyScreen(store: widget.store)),
-              );
-            },
-            tooltip: 'Pusat Bantuan & Garansi',
-          ),
           IconButton(
             icon: const Icon(Icons.logout),
             onPressed: widget.onLogout,
@@ -276,7 +234,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
             children: [
               if (cartCount > 0 && _tabIndex != 2)
                 Container(
-                  color: const Color(0xFF005B96),
+                  color: const Color(0xFF880E4F),
                   padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -313,7 +271,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                 ),
               BottomNavigationBar(
                 currentIndex: _tabIndex,
-                selectedItemColor: const Color(0xFF005B96),
+                selectedItemColor: const Color(0xFFE91E63),
                 onTap: (idx) {
                   setState(() {
                     _tabIndex = idx;
@@ -349,7 +307,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF005B96), Color(0xFF00A8CC)],
+                colors: [Color(0xFFE91E63), Color(0xFFC2185B)],
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -387,7 +345,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
             },
             decoration: InputDecoration(
               hintText: 'Cari jenis ikan segar (contoh: Kakap, Tongkol, Cumi)...',
-              prefixIcon: const Icon(Icons.search, color: Color(0xFF005B96)),
+              prefixIcon: const Icon(Icons.search, color: Color(0xFFE91E63)),
               filled: true,
               fillColor: Colors.white,
               border: OutlineInputBorder(
@@ -412,10 +370,10 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                   child: ChoiceChip(
                     label: Text(cat),
                     selected: isSelected,
-                    selectedColor: const Color(0xFF005B96),
+                    selectedColor: const Color(0xFFE91E63),
                     backgroundColor: Colors.white,
                     labelStyle: TextStyle(
-                      color: isSelected ? Colors.white : const Color(0xFF00A8CC),
+                      color: isSelected ? Colors.white : const Color(0xFFC2185B),
                       fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                     ),
                     onSelected: (selected) {
@@ -469,8 +427,8 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                               errorBuilder: (c, e, s) => Container(
                                 width: 100,
                                 height: 100,
-                                color: Colors.blue.shade50,
-                                child: const Icon(Icons.set_meal, size: 40, color: Color(0xFF005B96)),
+                                color: Colors.pink.shade50,
+                                child: const Icon(Icons.set_meal, size: 40, color: Color(0xFFE91E63)),
                               ),
                             ),
                           ),
@@ -487,7 +445,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                                 Text(
                                   'Rp ${fish.pricePerKg.toStringAsFixed(0)} / Kg',
                                   style: const TextStyle(
-                                    color: Color(0xFF005B96),
+                                    color: Color(0xFFE91E63),
                                     fontWeight: FontWeight.bold,
                                     fontSize: 15,
                                   ),
@@ -503,12 +461,12 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                                     Container(
                                       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                                       decoration: BoxDecoration(
-                                        color: const Color(0xFFE0F7FA),
+                                        color: const Color(0xFFFCE4EC),
                                         borderRadius: BorderRadius.circular(4),
                                       ),
                                       child: Text(
                                         'Skor Kesegaran: ${fish.freshnessScore}%',
-                                        style: const TextStyle(fontSize: 10, color: Color(0xFF00A8CC), fontWeight: FontWeight.bold),
+                                        style: const TextStyle(fontSize: 10, color: Color(0xFFC2185B), fontWeight: FontWeight.bold),
                                       ),
                                     ),
                                     const SizedBox(width: 6),
@@ -521,7 +479,7 @@ class _PembeliDashboardState extends State<PembeliDashboard> {
                               ],
                             ),
                           ),
-                          const Icon(Icons.chevron_right, color: Color(0xFF005B96)),
+                          const Icon(Icons.chevron_right, color: Color(0xFFE91E63)),
                         ],
                       ),
                     ),

@@ -82,7 +82,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
           title: const Row(
             children: [
-              Icon(Icons.check_circle, color: Color(0xFF005B96), size: 28),
+              Icon(Icons.check_circle, color: Color(0xFFE91E63), size: 28),
               SizedBox(width: 10),
               Text('Pesanan Berhasil!'),
             ],
@@ -91,7 +91,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('ID Pesanan: ${newOrder.id}', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFF005B96))),
+              Text('ID Pesanan: ${newOrder.id}', style: const TextStyle(fontWeight: FontWeight.bold, color: Color(0xFFE91E63))),
               const SizedBox(height: 8),
               Text('Tujuan: ${newOrder.buyerCity}'),
               Text('Total Pembayaran: Rp ${newOrder.grandTotal.toStringAsFixed(0)}'),
@@ -106,15 +106,15 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                     padding: const EdgeInsets.all(12),
                     decoration: BoxDecoration(
                       color: Colors.white,
-                      border: Border.all(color: const Color(0xFF005B96), width: 2),
+                      border: Border.all(color: const Color(0xFFE91E63), width: 2),
                       borderRadius: BorderRadius.circular(12),
                     ),
                     child: const Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(Icons.qr_code_2, size: 90, color: Color(0xFF005B96)),
+                        Icon(Icons.qr_code_2, size: 90, color: Color(0xFFE91E63)),
                         SizedBox(height: 4),
-                        Text('QRIS NETLAYAN', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFF00A8CC))),
+                        Text('QRIS NETLAYAN', style: TextStyle(fontSize: 10, fontWeight: FontWeight.bold, color: Color(0xFFC2185B))),
                       ],
                     ),
                   ),
@@ -125,7 +125,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
           ),
           actions: [
             ElevatedButton(
-              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFF005B96), foregroundColor: Colors.white),
+              style: ElevatedButton.styleFrom(backgroundColor: const Color(0xFFE91E63), foregroundColor: Colors.white),
               onPressed: () {
                 Navigator.pop(ctx); // Close dialog
                 Navigator.pop(context); // Return to home
@@ -143,7 +143,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Checkout & Pembayaran'),
-        backgroundColor: const Color(0xFF005B96),
+        backgroundColor: const Color(0xFFE91E63),
         foregroundColor: Colors.white,
       ),
       body: AnimatedBuilder(
@@ -165,7 +165,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 // Cart Items List
-                const Text('Rincian Ikan Dipesan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF005B96))),
+                const Text('Rincian Ikan Dipesan', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF880E4F))),
                 const SizedBox(height: 10),
                 ...cartItems.map((item) {
                   return Card(
@@ -178,12 +178,12 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           IconButton(
-                            icon: const Icon(Icons.remove_circle_outline, size: 20, color: Color(0xFF005B96)),
+                            icon: const Icon(Icons.remove_circle_outline, size: 20, color: Color(0xFFE91E63)),
                             onPressed: () => widget.store.updateCartQuantity(item.fish.id, item.quantityKg - 1),
                           ),
                           Text('${item.quantityKg.toStringAsFixed(0)} Kg', style: const TextStyle(fontWeight: FontWeight.bold)),
                           IconButton(
-                            icon: const Icon(Icons.add_circle_outline, size: 20, color: Color(0xFF005B96)),
+                            icon: const Icon(Icons.add_circle_outline, size: 20, color: Color(0xFFE91E63)),
                             onPressed: () => widget.store.updateCartQuantity(item.fish.id, item.quantityKg + 1),
                           ),
                         ],
@@ -194,7 +194,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                 const SizedBox(height: 16),
 
                 // Shipping Destination Form
-                const Text('Alamat & Pengiriman Antar-Kota', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF005B96))),
+                const Text('Alamat & Pengiriman Antar-Kota', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF880E4F))),
                 const SizedBox(height: 10),
                 Card(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -246,18 +246,18 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                         Container(
                           padding: const EdgeInsets.all(12),
                           decoration: BoxDecoration(
-                            color: const Color(0xFFE0F7FA),
+                            color: const Color(0xFFFCE4EC),
                             borderRadius: BorderRadius.circular(10),
                           ),
                           child: Row(
                             children: [
-                              const Icon(Icons.ac_unit, color: Color(0xFF005B96)),
+                              const Icon(Icons.ac_unit, color: Color(0xFFE91E63)),
                               const SizedBox(width: 10),
                               Expanded(
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text(_selectedCourier, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF005B96))),
+                                    Text(_selectedCourier, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13, color: Color(0xFF880E4F))),
                                     Text('Ongkir Cold Chain Boks Es: Rp ${_shippingFee.toStringAsFixed(0)}', style: const TextStyle(fontSize: 12)),
                                   ],
                                 ),
@@ -272,30 +272,30 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                 const SizedBox(height: 16),
 
                 // Payment Method Selector
-                const Text('Metode Pembayaran', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF005B96))),
+                const Text('Metode Pembayaran', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF880E4F))),
                 const SizedBox(height: 10),
                 Card(
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                   child: Column(
                     children: [
                       ListTile(
-                        leading: const Icon(Icons.qr_code_2, color: Color(0xFF005B96)),
+                        leading: const Icon(Icons.qr_code_2, color: Color(0xFFE91E63)),
                         title: const Text('QRIS Instant Payment (Semua Bank / E-Wallet)'),
                         trailing: Radio<String>(
                           value: 'QRIS Instant Payment',
                           groupValue: _selectedPaymentMethod,
-                          activeColor: const Color(0xFF005B96),
+                          activeColor: const Color(0xFFE91E63),
                           onChanged: (val) => setState(() => _selectedPaymentMethod = val!),
                         ),
                         onTap: () => setState(() => _selectedPaymentMethod = 'QRIS Instant Payment'),
                       ),
                       ListTile(
-                        leading: const Icon(Icons.account_balance, color: Color(0xFF00A8CC)),
+                        leading: const Icon(Icons.account_balance, color: Color(0xFFC2185B)),
                         title: const Text('Transfer Bank (BCA / Mandiri / BRI)'),
                         trailing: Radio<String>(
                           value: 'Transfer Bank BCA',
                           groupValue: _selectedPaymentMethod,
-                          activeColor: const Color(0xFF005B96),
+                          activeColor: const Color(0xFFE91E63),
                           onChanged: (val) => setState(() => _selectedPaymentMethod = val!),
                         ),
                         onTap: () => setState(() => _selectedPaymentMethod = 'Transfer Bank BCA'),
@@ -306,7 +306,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                         trailing: Radio<String>(
                           value: 'GoPay / E-Wallet',
                           groupValue: _selectedPaymentMethod,
-                          activeColor: const Color(0xFF005B96),
+                          activeColor: const Color(0xFFE91E63),
                           onChanged: (val) => setState(() => _selectedPaymentMethod = val!),
                         ),
                         onTap: () => setState(() => _selectedPaymentMethod = 'GoPay / E-Wallet'),
@@ -318,7 +318,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
 
                 // Order Summary Footer
                 Card(
-                  color: const Color(0xFF005B96),
+                  color: const Color(0xFFE91E63),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
@@ -353,7 +353,7 @@ class _CartCheckoutScreenState extends State<CartCheckoutScreen> {
                           child: ElevatedButton(
                             style: ElevatedButton.styleFrom(
                               backgroundColor: Colors.white,
-                              foregroundColor: const Color(0xFF005B96),
+                              foregroundColor: const Color(0xFFE91E63),
                               padding: const EdgeInsets.symmetric(vertical: 14),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                             ),

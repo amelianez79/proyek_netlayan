@@ -40,7 +40,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
     return Scaffold(
       appBar: AppBar(
         title: const Text('Navigasi Cuaca Laut Interaktif'),
-        backgroundColor: const Color(0xFF005B96),
+        backgroundColor: const Color(0xFFE91E63),
         foregroundColor: Colors.white,
       ),
       body: SingleChildScrollView(
@@ -56,7 +56,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Row(
                   children: [
-                    const Icon(Icons.location_on, color: Color(0xFF005B96)),
+                    const Icon(Icons.location_on, color: Color(0xFFE91E63)),
                     const SizedBox(width: 10),
                     Expanded(
                       child: DropdownButtonHideUnderline(
@@ -103,7 +103,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
                 gradient: const LinearGradient(
-                  colors: [Color(0xFF005B96), Color(0xFF880E4F)],
+                  colors: [Color(0xFFE91E63), Color(0xFF880E4F)],
                 ),
                 borderRadius: BorderRadius.circular(16),
                 boxShadow: const [
@@ -219,7 +219,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
                           style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold, color: Color(0xFF880E4F)),
                         ),
                         IconButton(
-                          icon: const Icon(Icons.rotate_right, color: Color(0xFF005B96)),
+                          icon: const Icon(Icons.rotate_right, color: Color(0xFFE91E63)),
                           onPressed: () {
                             setState(() {
                               _compassAngle = (_compassAngle + 45) % 360;
@@ -321,7 +321,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
                 child: ListTile(
                   leading: const CircleAvatar(
                     backgroundColor: Color(0xFFFCE4EC),
-                    child: Icon(Icons.phishing, color: Color(0xFF005B96)),
+                    child: Icon(Icons.phishing, color: Color(0xFFE91E63)),
                   ),
                   title: Text(
                     spot['name'],
@@ -356,7 +356,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
             const SizedBox(height: 12),
             Row(
               children: [
-                _buildForecastCard('Hari Ini', 'Cerah Berawan', '1.2m', Icons.wb_sunny, const Color(0xFF005B96)),
+                _buildForecastCard('Hari Ini', 'Cerah Berawan', '1.2m', Icons.wb_sunny, const Color(0xFFE91E63)),
                 const SizedBox(width: 8),
                 _buildForecastCard('Besok', 'Hujan Ringan', '1.5m', Icons.water, const Color(0xFFC2185B)),
                 const SizedBox(width: 8),
@@ -457,7 +457,7 @@ class _WeatherNavigationScreenState extends State<WeatherNavigationScreen> {
             const SizedBox(height: 6),
             Text(condition, textAlign: TextAlign.center, style: const TextStyle(fontSize: 11)),
             const SizedBox(height: 4),
-            Text('Gel: $wave', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFF005B96))),
+            Text('Gel: $wave', style: const TextStyle(fontSize: 11, fontWeight: FontWeight.bold, color: Color(0xFFE91E63))),
           ],
         ),
       ),

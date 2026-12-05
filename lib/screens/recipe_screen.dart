@@ -41,7 +41,7 @@ class RecipeScreen extends StatelessWidget {
                   errorBuilder: (c, e, s) => Container(
                     height: 180,
                     color: Colors.pink.shade50,
-                    child: const Icon(Icons.restaurant_menu, size: 60, color: Color(0xFF005B96)),
+                    child: const Icon(Icons.restaurant_menu, size: 60, color: Color(0xFFE91E63)),
                   ),
                 ),
               ),
@@ -49,16 +49,16 @@ class RecipeScreen extends StatelessWidget {
 
               Text(
                 recipe.title,
-                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF005B96)),
+                style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: Color(0xFF880E4F)),
               ),
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Icon(Icons.timer, size: 16, color: Color(0xFF005B96)),
+                  const Icon(Icons.timer, size: 16, color: Color(0xFFE91E63)),
                   const SizedBox(width: 4),
                   Text(recipe.cookingTime, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                   const SizedBox(width: 16),
-                  const Icon(Icons.bar_chart, size: 16, color: Color(0xFF005B96)),
+                  const Icon(Icons.bar_chart, size: 16, color: Color(0xFFE91E63)),
                   const SizedBox(width: 4),
                   Text('Tingkat: ${recipe.difficulty}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 13)),
                 ],
@@ -79,12 +79,12 @@ class RecipeScreen extends StatelessWidget {
                 ),
                 child: Row(
                   children: [
-                    const Icon(Icons.tips_and_updates, color: Color(0xFF005B96)),
+                    const Icon(Icons.tips_and_updates, color: Color(0xFFE91E63)),
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
                         'Tips Pintar: ${recipe.smartTip}',
-                        style: const TextStyle(fontSize: 12, color: Color(0xFF005B96), fontWeight: FontWeight.w600),
+                        style: const TextStyle(fontSize: 12, color: Color(0xFF880E4F), fontWeight: FontWeight.w600),
                       ),
                     ),
                   ],
@@ -92,13 +92,13 @@ class RecipeScreen extends StatelessWidget {
               ),
               const SizedBox(height: 16),
 
-              const Text('Bahan-Bahan Utama:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF005B96))),
+              const Text('Bahan-Bahan Utama:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF880E4F))),
               const SizedBox(height: 6),
               ...recipe.ingredients.map((ing) => Padding(
                     padding: const EdgeInsets.symmetric(vertical: 2.0),
                     child: Row(
                       children: [
-                        const Icon(Icons.check_circle_outline, size: 16, color: Color(0xFF005B96)),
+                        const Icon(Icons.check_circle_outline, size: 16, color: Color(0xFFE91E63)),
                         const SizedBox(width: 8),
                         Expanded(child: Text(ing, style: const TextStyle(fontSize: 13))),
                       ],
@@ -106,7 +106,7 @@ class RecipeScreen extends StatelessWidget {
                   )),
               const SizedBox(height: 16),
 
-              const Text('Langkah Memasak:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF005B96))),
+              const Text('Langkah Memasak:', style: TextStyle(fontWeight: FontWeight.bold, fontSize: 15, color: Color(0xFF880E4F))),
               const SizedBox(height: 6),
               ...recipe.steps.asMap().entries.map((entry) => Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4.0),
@@ -115,7 +115,7 @@ class RecipeScreen extends StatelessWidget {
                       children: [
                         CircleAvatar(
                           radius: 10,
-                          backgroundColor: const Color(0xFF005B96),
+                          backgroundColor: const Color(0xFFE91E63),
                           child: Text('${entry.key + 1}', style: const TextStyle(fontSize: 10, color: Colors.white)),
                         ),
                         const SizedBox(width: 10),
@@ -131,7 +131,7 @@ class RecipeScreen extends StatelessWidget {
                   width: double.infinity,
                   child: ElevatedButton.icon(
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: const Color(0xFF005B96),
+                      backgroundColor: const Color(0xFFE91E63),
                       foregroundColor: Colors.white,
                       padding: const EdgeInsets.symmetric(vertical: 14),
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
@@ -142,7 +142,7 @@ class RecipeScreen extends StatelessWidget {
                       ScaffoldMessenger.of(context).showSnackBar(
                         SnackBar(
                           content: Text('${matchingFish.title} (1 Kg) ditambahkan ke keranjang!'),
-                          backgroundColor: const Color(0xFF005B96),
+                          backgroundColor: const Color(0xFFE91E63),
                         ),
                       );
                     },
@@ -175,7 +175,7 @@ class RecipeScreen extends StatelessWidget {
             padding: const EdgeInsets.all(16),
             decoration: BoxDecoration(
               gradient: const LinearGradient(
-                colors: [Color(0xFF005B96), Color(0xFF005B96)],
+                colors: [Color(0xFFE91E63), Color(0xFF880E4F)],
               ),
               borderRadius: BorderRadius.circular(16),
               boxShadow: const [
@@ -240,7 +240,7 @@ class RecipeScreen extends StatelessWidget {
                                       ),
                                       child: Text(
                                         'Skor Kesegaran: ${smartFish.first.freshnessScore}%',
-                                        style: const TextStyle(fontSize: 10, color: Color(0xFF005B96), fontWeight: FontWeight.bold),
+                                        style: const TextStyle(fontSize: 10, color: Color(0xFFE91E63), fontWeight: FontWeight.bold),
                                       ),
                                     ),
                                   ],
@@ -259,7 +259,7 @@ class RecipeScreen extends StatelessWidget {
                           ),
                           ElevatedButton(
                             style: ElevatedButton.styleFrom(
-                              backgroundColor: const Color(0xFF005B96),
+                              backgroundColor: const Color(0xFFE91E63),
                               foregroundColor: Colors.white,
                               padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
                             ),
@@ -268,7 +268,7 @@ class RecipeScreen extends StatelessWidget {
                               ScaffoldMessenger.of(context).showSnackBar(
                                 SnackBar(
                                   content: Text('${smartFish.first.title} ditambahkan ke keranjang!'),
-                                  backgroundColor: const Color(0xFF005B96),
+                                  backgroundColor: const Color(0xFFE91E63),
                                 ),
                               );
                             },
@@ -286,7 +286,7 @@ class RecipeScreen extends StatelessWidget {
           // Section 2: Recipe Recommendations
           const Text(
             'Resep & Olahan Masakan Ikan Segar',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF005B96)),
+            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFF880E4F)),
           ),
           const Text(
             'Inspirasi resep pilihan yang cocok dengan tangkapan nelayan hari ini:',
@@ -317,7 +317,7 @@ class RecipeScreen extends StatelessWidget {
                             width: 95,
                             height: 95,
                             color: Colors.pink.shade50,
-                            child: const Icon(Icons.restaurant, size: 40, color: Color(0xFF005B96)),
+                            child: const Icon(Icons.restaurant, size: 40, color: Color(0xFFE91E63)),
                           ),
                         ),
                       ),
@@ -333,7 +333,7 @@ class RecipeScreen extends StatelessWidget {
                             const SizedBox(height: 4),
                             Text(
                               'Cocok untuk: ${recipe.targetFishName}',
-                              style: const TextStyle(fontSize: 12, color: Color(0xFF005B96), fontWeight: FontWeight.bold),
+                              style: const TextStyle(fontSize: 12, color: Color(0xFFE91E63), fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 4),
                             Row(
@@ -350,7 +350,7 @@ class RecipeScreen extends StatelessWidget {
                           ],
                         ),
                       ),
-                      const Icon(Icons.arrow_forward_ios, size: 16, color: Color(0xFF005B96)),
+                      const Icon(Icons.arrow_forward_ios, size: 16, color: Color(0xFFE91E63)),
                     ],
                   ),
                 ),
